@@ -1,25 +1,111 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8">
     <title>CO&#x2082; Monitor</title>
     <script src="index.js"></script>
     <style type="text/css">
 
-body {
-  background-color: #cde;
+* {
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1e88e5 0%, #1565c0 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.dashboard {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.plot-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.14);
+  display: flex;
+}
+.stats-box {
+  position: absolute;
+  top: 42px;
+  left: 42px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.stats-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stats-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: #607d8b;
+  padding: 1px 5px 2px 5px;
+  text-align: right;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.stats-table th:first-child {
+  text-align: left;
+  padding-left: 2px;
+}
+.stats-table td {
+  padding: 2px 5px;
+  text-align: right;
+  color: #263238;
+  min-width: 3.4em;
+}
+.stats-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #607d8b;
+  padding-left: 2px;
+  min-width: 0;
 }
 canvas {
-  border-radius: 4px;
-  margin: 3px;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: block;
 }
 
     </style>
   </head>
   <body onload="start()">
 
-<canvas id="temp_canvas"></canvas>
-<canvas id="hum_canvas"></canvas>
-<canvas id="co2_canvas"></canvas>
+<div class="dashboard" id="dashboard">
+  <div class="plot-cell">
+    <canvas id="temp_canvas"></canvas>
+    <div class="stats-box"><table class="stats-table" id="temp_stats"></table></div>
+  </div>
+
+  <div class="plot-cell">
+    <canvas id="hum_canvas"></canvas>
+    <div class="stats-box"><table class="stats-table" id="hum_stats"></table></div>
+  </div>
+
+  <div class="plot-cell">
+    <canvas id="co2_canvas"></canvas>
+    <div class="stats-box"><table class="stats-table" id="co2_stats"></table></div>
+  </div>
+
+  <div class="plot-cell">
+    <canvas id="sound_canvas"></canvas>
+    <div class="stats-box"><table class="stats-table" id="sound_stats"></table></div>
+  </div>
+</div>
 
   </body>
 </html>
